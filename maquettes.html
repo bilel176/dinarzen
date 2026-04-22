@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DinarZen — Maquettes UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --gold-light: #FFD580;
+    --gold-dark: #C47E0A;
+    --dark: #1A1208;
+    --dark2: #2C1F0A;
+    --card: #FFF8EC;
+    --white: #FFFDF7;
+    --gray: #8A7660;
+    --success: #2ECC71;
+    --danger: #E74C3C;
+    --info: #3498DB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0E8D8;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--dark);
+    border-radius: 20px;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: white; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: 1.5px solid rgba(245,166,35,0.3);
+    color: rgba(255,255,255,0.6);
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    transition: all 0.25s;
+  }
+
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  /* SCREENS GRID */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .screen-wrapper {
+    display: none;
+  }
+
+  .screen-wrapper.visible {
+    display: block;
+  }
+
+  /* PHONE FRAME */
+  .phone {
+    background: var(--dark);
+    border-radius: 40px;
+    padding: 14px;
+    box-shadow: 0 30px 80px rgba(26,18,8,0.35), 0 0 0 1px rgba(245,166,35,0.2);
+    max-width: 340px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .phone::before {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    margin: 0 auto 12px;
+  }
+
+  .phone-screen {
+    background: var(--white);
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 580px;
+  }
+
+  /* SCREEN LABEL */
+  .screen-label {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .screen-label h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .screen-label p {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .member-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-top: 6px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* ============================================
+     SCREEN STYLES
+  ============================================ */
+
+  /* STATUS BAR */
+  .status-bar {
+    background: var(--dark);
+    color: white;
+    font-size: 0.65rem;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* HEADER */
+  .screen-header {
+    background: var(--dark);
+    padding: 20px 20px 28px;
+    color: white;
+  }
+
+  .screen-header.gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--dark);
+  }
+
+  /* LOGO HERO */
+  .logo-hero {
+    text-align: center;
+    padding: 40px 20px 20px;
+  }
+
+  .logo-hero .logo-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--gold);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 14px;
+    box-shadow: 0 8px 24px rgba(245,166,35,0.4);
+  }
+
+  .logo-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .logo-hero p {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* FORM */
+  .form-body {
+    padding: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #E8DCC8;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--dark);
+    background: var(--card);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--gold);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(245,166,35,0.35);
+  }
+
+  .form-link {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 14px;
+  }
+
+  .form-link a {
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* DASHBOARD */
+  .dash-header {
+    background: var(--dark);
+    padding: 16px 18px 24px;
+    color: white;
+  }
+
+  .dash-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .dash-topbar .logo-sm {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .dash-topbar .icons {
+    display: flex;
+    gap: 10px;
+    font-size: 1.1rem;
+  }
+
+  .balance-card {
+    background: var(--gold);
+    border-radius: 18px;
+    padding: 16px 18px;
+    color: var(--dark);
+  }
+
+  .balance-card .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .balance-card .amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 4px 0;
+  }
+
+  .balance-card .sub {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .dash-body {
+    padding: 16px 18px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .stat-chip {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1.5px solid #E8DCC8;
+  }
+
+  .stat-chip .chip-label {
+    font-size: 0.68rem;
+    color: var(--gray);
+    margin-bottom: 4px;
+  }
+
+  .stat-chip .chip-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .stat-chip.red .chip-val { color: var(--danger); }
+  .stat-chip.green .chip-val { color: var(--success); }
+
+  .tx-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .tx-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1.5px solid #E8DCC8;
+  }
+
+  .tx-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .tx-info { flex: 1; }
+  .tx-info .tx-name { font-size: 0.8rem; font-weight: 600; color: var(--dark); }
+  .tx-info .tx-date { font-size: 0.68rem; color: var(--gray); }
+  .tx-amount { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; }
+  .tx-amount.neg { color: var(--danger); }
+  .tx-amount.pos { color: var(--success); }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .action-btn {
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* STATS */
+  .stat-header {
+    background: var(--dark);
+    padding: 16px 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back-btn {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  }
+
+  .stat-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .chart-area {
+    margin: 16px 18px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1.5px solid #E8DCC8;
+  }
+
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+
+  .bar-label { font-size: 0.72rem; color: var(--gray); width: 80px; flex-shrink: 0; }
+
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: #E8DCC8;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: var(--gold);
+  }
+
+  .bar-pct { font-size: 0.72rem; font-weight: 700; color: var(--dark); width: 30px; text-align: right; }
+
+  .compare-card {
+    margin: 0 18px 16px;
+    background: #E8F8EE;
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1.5px solid #B8E4C8;
+  }
+
+  .compare-card p { font-size: 0.78rem; color: #1A6B3A; font-weight: 600; }
+
+  .month-nav {
+    display: flex;
+    gap: 8px;
+    margin: 0 18px;
+  }
+
+  .month-btn {
+    flex: 1;
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* ADD EXPENSE */
+  .add-header {
+    background: var(--dark);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+  }
+
+  .add-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .amount-big {
+    background: var(--gold);
+    margin: 16px 18px;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    color: var(--dark);
+  }
+
+  .amount-big .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+  }
+
+  .amount-big .big-sub { font-size: 0.75rem; opacity: 0.7; margin-top: 2px; }
+
+  .solde-after {
+    background: #E8F8EE;
+    margin: 0 18px 16px;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid #B8E4C8;
+    font-size: 0.78rem;
+    color: #1A6B3A;
+    font-weight: 600;
+  }
+
+  /* HISTORY */
+  .history-header {
+    background: var(--dark);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+  }
+
+  .search-bar {
+    margin: 14px 18px 10px;
+    position: relative;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    border: 1.5px solid #E8DCC8;
+    border-radius: 12px;
+    background: var(--card);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    outline: none;
+    color: var(--dark);
+  }
+
+  .search-bar .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin: 0 18px 14px;
+  }
+
+  .filter-chip {
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+  }
+
+  .history-list { padding: 0 18px; display: flex; flex-direction: column; gap: 8px; }
+
+  .history-total {
+    margin: 14px 18px 0;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid #E8DCC8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--danger);
+    text-align: center;
+  }
+
+  /* OBJECTIFS */
+  .obj-header {
+    background: var(--dark);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+  }
+
+  .obj-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+  .obj-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1.5px solid #E8DCC8;
+  }
+
+  .obj-card.done { border-color: #B8E4C8; background: #E8F8EE; }
+
+  .obj-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .obj-emoji { font-size: 1.2rem; }
+
+  .obj-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dark);
+    flex: 1;
+  }
+
+  .obj-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--gold-dark);
+  }
+
+  .obj-pct.done { color: var(--success); }
+
+  .progress-track {
+    height: 8px;
+    background: #E8DCC8;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+    transition: width 0.5s;
+  }
+
+  .progress-fill.done { background: var(--success); }
+
+  .obj-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--gray);
+  }
+
+  .obj-meta span:last-child { color: var(--danger); }
+  .obj-meta span.ok { color: var(--success); }
+
+  .add-obj-btn {
+    margin: 0 18px 16px;
+    width: calc(100% - 36px);
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245,166,35,0.3);
+  }
+
+  /* ADMIN DASH */
+  .admin-header {
+    background: var(--dark2);
+    padding: 16px 18px 24px;
+    color: white;
+  }
+
+  .admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .admin-topbar .logo-sm {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .admin-topbar .admin-badge {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .kpi-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(245,166,35,0.2);
+  }
+
+  .kpi-card .kpi-label {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .kpi-card .kpi-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .kpi-card .kpi-sub {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .admin-body { padding: 14px 18px; }
+
+  .activity-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1.5px solid #E8DCC8;
+    margin-bottom: 14px;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 0.78rem;
+    color: var(--dark);
+    border-bottom: 1px solid #E8DCC8;
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+  .activity-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  .admin-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .admin-nav-btn {
+    background: var(--dark);
+    color: var(--gold);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  /* USERS LIST */
+  .users-header {
+    background: var(--dark2);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+  }
+
+  .users-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .users-count {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .users-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+  .user-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1.5px solid #E8DCC8;
+  }
+
+  .user-card.inactive { border-color: #F5C0BB; background: #FEF0EE; }
+
+  .user-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .user-avatar {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--dark);
+    flex-shrink: 0;
+  }
+
+  .user-avatar.inactive { background: #F5C0BB; }
+
+  .user-info { flex: 1; }
+  .user-info .uname { font-size: 0.82rem; font-weight: 700; color: var(--dark); font-family: 'Syne', sans-serif; }
+  .user-info .uemail { font-size: 0.68rem; color: var(--gray); }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  .status-dot.inactive { background: var(--danger); }
+
+  .user-meta { font-size: 0.68rem; color: var(--gray); margin-bottom: 10px; }
+
+  .user-actions { display: flex; gap: 8px; }
+
+  .user-btn {
+    flex: 1;
+    padding: 7px 0;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .user-btn.view { background: var(--dark); color: var(--gold); }
+  .user-btn.deactivate { background: #FEE; color: var(--danger); border: 1.5px solid #F5C0BB; }
+  .user-btn.reactivate { background: #E8F8EE; color: var(--success); border: 1.5px solid #B8E4C8; }
+
+  /* SECTION TITLES */
+  .section-header {
+    text-align: center;
+    margin: 10px 0 20px;
+  }
+
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .section-header p {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 8px auto 0;
+  }
+
+  /* MAIN TITLE */
+  .main-title {
+    text-align: center;
+    margin-bottom: 28px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 28px;
+  }
+
+  .main-title h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .main-title h1 span { color: var(--gold-dark); }
+
+  .main-title p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .screens-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Dinar<span>Zen</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('all')">Tous</button>
+    <button class="nav-tab" onclick="showSection('auth')">🔐 Auth</button>
+    <button class="nav-tab" onclick="showSection('dash')">📊 Dashboard</button>
+    <button class="nav-tab" onclick="showSection('tx')">💸 Transactions</button>
+    <button class="nav-tab" onclick="showSection('obj')">🎯 Objectifs</button>
+    <button class="nav-tab" onclick="showSection('admin')">👨‍💼 Admin</button>
+  </div>
+</nav>
+
+<div class="main-title">
+  <h1>Maquettes UI — <span>DinarZen</span></h1>
+  <p>Projet AGL 2025/2026 — FSEGT Tunis El Manar</p>
+</div>
+
+<div class="screens-grid" id="grid">
+
+  <!-- ============ ÉCRAN 1 : INSCRIPTION ============ -->
+  <div class="screen-wrapper visible" data-section="auth">
+    <div class="screen-label">
+      <h3>Écran 1 — Inscription</h3>
+      <p>Authentification</p>
+      <span class="member-badge">👤 Louati Aziz (PO)</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="logo-hero">
+          <div class="logo-icon">💰</div>
+          <h1>DinarZen</h1>
+          <p>Gérez votre budget étudiant</p>
+        </div>
+        <div class="form-body">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" value="Ahmed Benali" readonly>
+          </div>
+          <div class="form-group">
+            <label>Email universitaire</label>
+            <input type="email" value="ahmed@etudiant.utm.tn" readonly>
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" value="••••••••" readonly>
+          </div>
+          <div class="form-group">
+            <label>Budget mensuel (DT)</label>
+            <input type="text" value="500 DT" readonly>
+          </div>
+          <button class="btn-primary">S'inscrire →</button>
+          <p class="form-link">Déjà un compte ? <a href="#">Se connecter</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 2 : CONNEXION ============ -->
+  <div class="screen-wrapper visible" data-section="auth">
+    <div class="screen-label">
+      <h3>Écran 2 — Connexion</h3>
+      <p>Authentification</p>
+      <span class="member-badge">👤 Louati Aziz (PO)</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="logo-hero">
+          <div class="logo-icon">💰</div>
+          <h1>DinarZen</h1>
+          <p>Content de vous revoir !</p>
+        </div>
+        <div class="form-body">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" value="ahmed@etudiant.utm.tn" readonly>
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" value="••••••••" readonly>
+          </div>
+          <button class="btn-primary">Se connecter →</button>
+          <p class="form-link"><a href="#">Mot de passe oublié ?</a></p>
+          <p class="form-link" style="margin-top:8px">Pas de compte ? <a href="#">S'inscrire</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 3 : TABLEAU DE BORD ============ -->
+  <div class="screen-wrapper visible" data-section="dash">
+    <div class="screen-label">
+      <h3>Écran 3 — Tableau de bord</h3>
+      <p>Dashboard & Statistiques</p>
+      <span class="member-badge">📊 Louati Aziz (SM)</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="dash-header">
+          <div class="dash-topbar">
+            <span class="logo-sm">DinarZen</span>
+            <div class="icons">👤 🔔</div>
+          </div>
+          <div class="balance-card">
+            <div class="label">💰 Solde actuel</div>
+            <div class="amount">1 250 DT</div>
+            <div class="sub">Budget mensuel : 1 500 DT</div>
+          </div>
+        </div>
+        <div class="dash-body">
+          <div class="section-title">Avril 2026</div>
+          <div class="stats-row">
+            <div class="stat-chip red">
+              <div class="chip-label">📉 Dépenses</div>
+              <div class="chip-val">250 DT</div>
+            </div>
+            <div class="stat-chip green">
+              <div class="chip-label">📈 Revenus</div>
+              <div class="chip-val">1 500 DT</div>
+            </div>
+          </div>
+          <div class="section-title">Dernières transactions</div>
+          <div class="tx-list">
+            <div class="tx-item">
+              <div class="tx-icon">🍕</div>
+              <div class="tx-info">
+                <div class="tx-name">Nourriture</div>
+                <div class="tx-date">21/04/2026</div>
+              </div>
+              <div class="tx-amount neg">-12 DT</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-icon">🚌</div>
+              <div class="tx-info">
+                <div class="tx-name">Transport</div>
+                <div class="tx-date">20/04/2026</div>
+              </div>
+              <div class="tx-amount neg">-3 DT</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-icon">💵</div>
+              <div class="tx-info">
+                <div class="tx-name">Bourse MESRS</div>
+                <div class="tx-date">15/04/2026</div>
+              </div>
+              <div class="tx-amount pos">+500 DT</div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="action-btn">+ Dépense</button>
+            <button class="action-btn">+ Revenu</button>
+            <button class="action-btn">Stats</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 4 : STATISTIQUES ============ -->
+  <div class="screen-wrapper visible" data-section="dash">
+    <div class="screen-label">
+      <h3>Écran 4 — Statistiques</h3>
+      <p>Dashboard & Statistiques</p>
+      <span class="member-badge">📊 Louati Aziz (SM)</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="stat-header">
+          <div class="back-btn">←</div>
+          <h2>Statistiques — Avril 2026</h2>
+        </div>
+        <div class="chart-area">
+          <div class="chart-title">Dépenses par catégorie</div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">🍕 Nourriture</div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+              <div class="bar-pct">40%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🚌 Transport</div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+              <div class="bar-pct">25%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">📚 Cours</div>
+              <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
+              <div class="bar-pct">20%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">🎮 Loisirs</div>
+              <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+              <div class="bar-pct">15%</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-card">
+          <p>✅ Total dépensé : 250 DT — vs Mars : <strong>-50 DT</strong> 🎉</p>
+        </div>
+        <div class="month-nav">
+          <button class="month-btn">← Mars</button>
+          <button class="month-btn">Mai →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 5 : AJOUTER DÉPENSE ============ -->
+  <div class="screen-wrapper visible" data-section="tx">
+    <div class="screen-label">
+      <h3>Écran 5 — Ajouter une dépense</h3>
+      <p>Dépenses & Revenus</p>
+      <span class="member-badge">📥 Yahyaoui Mohamed Bilel</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="add-header">
+          <div class="back-btn" style="background:rgba(255,255,255,0.1)">←</div>
+          <h2>Nouvelle dépense</h2>
+        </div>
+        <div class="amount-big">
+          <div class="big-num">25 DT</div>
+          <div class="big-sub">Montant de la dépense</div>
+        </div>
+        <div class="form-body" style="padding-top:0">
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select>
+              <option>🍕 Nourriture</option>
+              <option>🚌 Transport</option>
+              <option>📚 Cours</option>
+              <option>🎮 Loisirs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" value="Sandwich + Jus" readonly>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="text" value="21/04/2026" readonly>
+          </div>
+          <div class="solde-after">💰 Solde après opération : <strong>1 225 DT</strong></div>
+          <button class="btn-primary">✅ Ajouter la dépense</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 6 : HISTORIQUE ============ -->
+  <div class="screen-wrapper visible" data-section="tx">
+    <div class="screen-label">
+      <h3>Écran 6 — Historique</h3>
+      <p>Dépenses & Revenus</p>
+      <span class="member-badge">📥 Yahyaoui Mohamed Bilel</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="history-header">
+          <div class="back-btn" style="background:rgba(255,255,255,0.1)">←</div>
+          <h2 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;">Historique — Avril 2026</h2>
+        </div>
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Rechercher une transaction...">
+        </div>
+        <div class="filter-row">
+          <button class="filter-chip">Tous ▼</button>
+          <button class="filter-chip">Avril 2026 ▼</button>
+        </div>
+        <div class="history-list">
+          <div class="tx-item">
+            <div class="tx-icon">🍕</div>
+            <div class="tx-info"><div class="tx-name">Sandwich + Jus</div><div class="tx-date">21/04</div></div>
+            <div class="tx-amount neg">-25 DT</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon">🚌</div>
+            <div class="tx-info"><div class="tx-name">Metro Tunis</div><div class="tx-date">20/04</div></div>
+            <div class="tx-amount neg">-3 DT</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon">📚</div>
+            <div class="tx-info"><div class="tx-name">Livre Java</div><div class="tx-date">19/04</div></div>
+            <div class="tx-amount neg">-35 DT</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon">💵</div>
+            <div class="tx-info"><div class="tx-name">Bourse MESRS</div><div class="tx-date">15/04</div></div>
+            <div class="tx-amount pos">+500 DT</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon">🎮</div>
+            <div class="tx-info"><div class="tx-name">Cinéma Pathé</div><div class="tx-date">10/04</div></div>
+            <div class="tx-amount neg">-18 DT</div>
+          </div>
+        </div>
+        <div class="history-total">Total dépensé ce mois : -81 DT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 7 : LISTE OBJECTIFS ============ -->
+  <div class="screen-wrapper visible" data-section="obj">
+    <div class="screen-label">
+      <h3>Écran 7 — Mes objectifs</h3>
+      <p>Objectifs d'épargne</p>
+      <span class="member-badge">🎯 Bachhamba Seifedine</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="obj-header">
+          <div class="back-btn" style="background:rgba(255,255,255,0.1)">←</div>
+          <h2 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:white;">Mes objectifs d'épargne</h2>
+        </div>
+        <div class="obj-list">
+          <div class="obj-card">
+            <div class="obj-top">
+              <span class="obj-emoji">📱</span>
+              <span class="obj-name">Nouveau téléphone</span>
+              <span class="obj-pct">54%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:54%"></div></div>
+            <div class="obj-meta">
+              <span>650 / 1 200 DT</span>
+              <span>⏰ 01/07/2026</span>
+            </div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-top">
+              <span class="obj-emoji">✈️</span>
+              <span class="obj-name">Voyage Hammamet</span>
+              <span class="obj-pct">25%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:25%"></div></div>
+            <div class="obj-meta">
+              <span>200 / 800 DT</span>
+              <span>⏰ 15/08/2026</span>
+            </div>
+          </div>
+          <div class="obj-card done">
+            <div class="obj-top">
+              <span class="obj-emoji">📚</span>
+              <span class="obj-name">Livres universitaires</span>
+              <span class="obj-pct done">✅ 100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill done" style="width:100%"></div></div>
+            <div class="obj-meta">
+              <span>120 / 120 DT</span>
+              <span class="ok">🎉 Atteint !</span>
+            </div>
+          </div>
+        </div>
+        <button class="add-obj-btn">+ Nouvel objectif</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 8 : CRÉER OBJECTIF ============ -->
+  <div class="screen-wrapper visible" data-section="obj">
+    <div class="screen-label">
+      <h3>Écran 8 — Créer un objectif</h3>
+      <p>Objectifs d'épargne</p>
+      <span class="member-badge">🎯 Bachhamba Seifedine</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="add-header">
+          <div class="back-btn" style="background:rgba(255,255,255,0.1)">←</div>
+          <h2>Nouvel objectif</h2>
+        </div>
+        <div class="form-body">
+          <div class="form-group">
+            <label>Nom de l'objectif</label>
+            <input type="text" value="Nouveau téléphone" readonly>
+          </div>
+          <div class="form-group">
+            <label>Montant cible (DT)</label>
+            <input type="text" value="1 200 DT" readonly>
+          </div>
+          <div class="form-group">
+            <label>Montant initial (DT)</label>
+            <input type="text" value="100 DT" readonly>
+          </div>
+          <div class="form-group">
+            <label>Date limite</label>
+            <input type="text" value="01/07/2026" readonly>
+          </div>
+          <div class="form-group">
+            <label>Icône</label>
+            <select>
+              <option>📱 Technologie</option>
+              <option>✈️ Voyage</option>
+              <option>📚 Éducation</option>
+              <option>🎮 Loisirs</option>
+            </select>
+          </div>
+          <button class="btn-primary">🎯 Créer l'objectif</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 9 : ADMIN DASHBOARD ============ -->
+  <div class="screen-wrapper visible" data-section="admin">
+    <div class="screen-label">
+      <h3>Écran 9 — Dashboard Admin</h3>
+      <p>Administration</p>
+      <span class="member-badge">👨‍💼 Zaghdoud Anas</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar" style="background:#2C1F0A"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="admin-header">
+          <div class="admin-topbar">
+            <span class="logo-sm">DinarZen Admin</span>
+            <span class="admin-badge">👨‍💼 Anas</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">👥 Étudiants</div>
+              <div class="kpi-val">1 245</div>
+              <div class="kpi-sub">+12 aujourd'hui</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">💳 Transactions</div>
+              <div class="kpi-val">3 892</div>
+              <div class="kpi-sub">+89 aujourd'hui</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">💰 Total géré</div>
+              <div class="kpi-val">45 230</div>
+              <div class="kpi-sub">DT</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">⚠️ Alertes</div>
+              <div class="kpi-val" style="color:#E74C3C">3</div>
+              <div class="kpi-sub">À traiter</div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-body">
+          <div class="section-title">Activité aujourd'hui</div>
+          <div class="activity-card">
+            <div class="activity-item"><div class="dot"></div>12 nouveaux inscrits</div>
+            <div class="activity-item"><div class="dot"></div>89 transactions effectuées</div>
+            <div class="activity-item"><div class="dot"></div>5 objectifs atteints</div>
+            <div class="activity-item"><div class="dot" style="background:var(--danger)"></div>⚠️ 3 comptes suspects</div>
+          </div>
+          <div class="admin-nav">
+            <button class="admin-nav-btn">👥 Utilisateurs</button>
+            <button class="admin-nav-btn">📊 Rapports</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 10 : GESTION UTILISATEURS ============ -->
+  <div class="screen-wrapper visible" data-section="admin">
+    <div class="screen-label">
+      <h3>Écran 10 — Gestion utilisateurs</h3>
+      <p>Administration</p>
+      <span class="member-badge">👨‍💼 Zaghdoud Anas</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar" style="background:#2C1F0A"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="users-header">
+          <div class="back-btn" style="background:rgba(255,255,255,0.1)">←</div>
+          <h2>Gestion utilisateurs</h2>
+          <span class="users-count">1 245</span>
+        </div>
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Rechercher par nom ou email...">
+        </div>
+        <div class="users-list">
+          <div class="user-card">
+            <div class="user-top">
+              <div class="user-avatar">AB</div>
+              <div class="user-info">
+                <div class="uname">Ahmed Benali</div>
+                <div class="uemail">ahmed@etudiant.utm.tn</div>
+              </div>
+              <div class="status-dot"></div>
+            </div>
+            <div class="user-meta">📅 Inscrit le 01/04/2026</div>
+            <div class="user-actions">
+              <button class="user-btn view">Voir</button>
+              <button class="user-btn deactivate">Désactiver</button>
+            </div>
+          </div>
+          <div class="user-card">
+            <div class="user-top">
+              <div class="user-avatar">FT</div>
+              <div class="user-info">
+                <div class="uname">Fatma Trabelsi</div>
+                <div class="uemail">fatma@etudiant.utm.tn</div>
+              </div>
+              <div class="status-dot"></div>
+            </div>
+            <div class="user-meta">📅 Inscrit le 05/04/2026</div>
+            <div class="user-actions">
+              <button class="user-btn view">Voir</button>
+              <button class="user-btn deactivate">Désactiver</button>
+            </div>
+          </div>
+          <div class="user-card inactive">
+            <div class="user-top">
+              <div class="user-avatar inactive">KM</div>
+              <div class="user-info">
+                <div class="uname">Khalil Mansour</div>
+                <div class="uemail">khalil@etudiant.utm.tn</div>
+              </div>
+              <div class="status-dot inactive"></div>
+            </div>
+            <div class="user-meta">📅 Inscrit le 10/04/2026 — 🔴 Désactivé</div>
+            <div class="user-actions">
+              <button class="user-btn view">Voir</button>
+              <button class="user-btn reactivate">Réactiver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showSection(section) {
+  const wrappers = document.querySelectorAll('.screen-wrapper');
+  const tabs = document.querySelectorAll('.nav-tab');
+
+  tabs.forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  wrappers.forEach(w => {
+    if (section === 'all' || w.dataset.section === section) {
+      w.classList.add('visible');
+    } else {
+      w.classList.remove('visible');
+    }
+  });
+}
+</script>
+
+</body>
+</html>
